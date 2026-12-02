@@ -4,7 +4,8 @@ import sedi from "@/data/sedi.json";
  * Eventi Rethink presi da Luma: il calendario nazionale
  * (luma.com/rethink_uni) più il calendario di ogni sede che ha il campo
  * "luma" in sedi.json. Così un evento compare sul sito sia se la sede lo
- * condivide col nazionale (co-organizzatore o trasferimento), sia se sta
+ * mette sul calendario nazionale (avere Rethink tra gli organizzatori non
+ * basta: l'evento deve comparire in luma.com/rethink_uni), sia se sta
  * solo sul calendario della sede. Gli eventi presenti in più calendari
  * compaiono una volta sola. Non serve nessuna chiave: usiamo i dati
  * pubblici delle pagine dei calendari.

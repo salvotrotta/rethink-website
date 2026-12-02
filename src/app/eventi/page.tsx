@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { GrigliaEventi } from "@/components/eventi";
 import { IconaLuma } from "@/components/social";
 import { eventiLuma, LUMA_NAZIONALE } from "@/lib/eventi";
@@ -82,16 +84,20 @@ export default async function EventiPage() {
         </section>
       )}
 
-      {/* Per le sedi: come far comparire qui un evento. */}
+      {/* Per le sedi: come far comparire qui un evento. Conta il calendario
+          collegato in sedi.json: avere Rethink tra gli organizzatori non
+          basta a far entrare l'evento nel calendario nazionale. */}
       <section className="py-12 px-4 sm:px-6 bg-[#EBEBEB]">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-[#4A4A4A] text-sm leading-relaxed">
             <strong className="text-[#1A1814]">Organizzi un evento per la tua sede?</strong>{" "}
-            Crealo sul Luma della sede e aggiungi{" "}
-            <a href={LUMA_NAZIONALE} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1A1814] underline">
-              luma.com/rethink_uni
-            </a>{" "}
-            come co-organizzatore: entro mezz&rsquo;ora compare anche qui.
+            Crealo sul calendario Luma della sede: se è collegato al sito,
+            entro mezz&rsquo;ora circa compare anche qui. Non è ancora
+            collegato?{" "}
+            <Link href="/contatti" className="font-semibold text-[#1A1814] underline">
+              Mandaci il link
+            </Link>
+            .
           </p>
         </div>
       </section>
