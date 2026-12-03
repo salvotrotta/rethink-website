@@ -10,6 +10,10 @@ import sedi from "@/data/sedi.json";
  * compaiono una volta sola. Non serve nessuna chiave: usiamo i dati
  * pubblici delle pagine dei calendari.
  *
+ * Solo eventi pubblici: quelli che su Luma sono privati non si mostrano.
+ * Se un evento diventa privato dopo essere comparso, sparisce quando la
+ * pagina si rigenera (vedi AGGIORNAMENTO).
+ *
  * Privacy: la richiesta a Luma la fa il server quando rigenera la pagina,
  * mai il browser di chi visita. Anche le copertine passano dal nostro
  * server (next/image), quindi aprire il sito non contatta luma.com finché
@@ -86,6 +90,7 @@ type VoceLuma = {
     end_at?: string | null;
     timezone?: string;
     url?: string;
+    visibility?: string;
     cover_url?: string | null;
     location_type?: string;
     geo_address_info?: { city?: string; city_state?: string } | null;
@@ -135,6 +140,9 @@ async function idCalendario(slug: string): Promise<string> {
 function daVoce(v: VoceLuma, sedeCalendario: string | null = null): Evento | null {
   const e = v.event;
   if (!e?.name || !e.start_at || !e.url) return null;
+  // Solo eventi pubblici. Quelli privati (o riservati ai membri) non vanno
+  // sul sito, e nel dubbio, se Luma non dice la visibilità, nemmeno.
+  if (e.visibility !== "public") return null;
 
   const online = e.location_type === "online" || e.location_type === "zoom";
   const luogo = online
