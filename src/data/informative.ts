@@ -95,6 +95,17 @@ export const INFORMATIVE: Record<string, TitolareInformativa> = {
       email: "unimib@rethinkuni.it",
     },
   },
+  polimi: {
+    titolare: "Rethink PoliMi",
+    rappresentante: "Davide Cassinari",
+    email: "polimi@rethinkuni.it",
+    // Sede in fondazione: email online lo stesso, come UniPd e UniBs.
+    emailInFondazione: true,
+    contattoPrivacy: {
+      ruolo: "Il coordinatore dell'associazione",
+      email: "polimi@rethinkuni.it",
+    },
+  },
   unipd: {
     titolare: "Rethink UniPd",
     rappresentante: "Alberto Silvestri",
