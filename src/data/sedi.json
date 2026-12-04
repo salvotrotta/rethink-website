@@ -259,7 +259,16 @@
     "linkedin": null,
     "whatsapp": null,
     "newsletter": null,
-    "referenti": [],
+    "referenti": [
+      {
+        "nome": "Davide Cassinari",
+        "ruolo": "Referente di sede",
+        "email": null,
+        "foto": null,
+        "instagram": null,
+        "linkedin": null
+      }
+    ],
     "luma": null,
     "lat": 45.4642,
     "lon": 9.19
