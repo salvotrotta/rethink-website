@@ -28,7 +28,11 @@ export type TitolareInformativa = {
    * che decide finalità e mezzi dei trattamenti.
    */
   contattoPrivacy?: {
-    /** Chi risponde, es. "Il coordinatore dell'associazione". */
+    /**
+     * Chi risponde, es. "Il coordinatore dell'associazione" oppure un nome
+     * ("David Palomba, referente della sede,"). Va a metà frase: l'articolo
+     * iniziale diventa minuscolo, un nome resta com'è.
+     */
     ruolo: string;
     email: string;
   };
@@ -104,6 +108,17 @@ export const INFORMATIVE: Record<string, TitolareInformativa> = {
     contattoPrivacy: {
       ruolo: "Il coordinatore dell'associazione",
       email: "polimi@rethinkuni.it",
+    },
+  },
+  uniroma2: {
+    titolare: "Rethink UniRoma2",
+    rappresentante: "David Palomba",
+    email: "uniroma2@rethinkuni.it",
+    // Sede in fondazione: email online lo stesso, come UniPd e UniBs.
+    emailInFondazione: true,
+    contattoPrivacy: {
+      ruolo: "David Palomba, referente della sede,",
+      email: "uniroma2@rethinkuni.it",
     },
   },
   unipd: {

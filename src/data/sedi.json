@@ -497,5 +497,32 @@
     "luma": null,
     "lat": 43.7696,
     "lon": 11.2558
+  },
+  {
+    "slug": "uniroma2",
+    "nome": "Università degli Studi di Roma Tor Vergata",
+    "citta": "Roma",
+    "regione": "Lazio",
+    "stato": "in-fondazione",
+    "pagina": true,
+    "dataFondazione": null,
+    "instagram": null,
+    "email": "uniroma2@rethinkuni.it",
+    "linkedin": null,
+    "whatsapp": null,
+    "newsletter": null,
+    "referenti": [
+      {
+        "nome": "David Palomba",
+        "ruolo": "Referente di sede",
+        "email": null,
+        "foto": null,
+        "instagram": null,
+        "linkedin": null
+      }
+    ],
+    "luma": null,
+    "lat": 41.8536,
+    "lon": 12.6045
   }
 ]

@@ -124,7 +124,7 @@ export default async function InformativaEventi({
               Per qualsiasi questione relativa al trattamento dei dati
               personali, comprese le richieste di cui al paragrafo
               &ldquo;Diritti dell&rsquo;interessato&rdquo;,{" "}
-              {dati.contattoPrivacy.ruolo.toLowerCase()}{" "}
+              {dati.contattoPrivacy.ruolo.replace(/^(Il|Lo|La|L’|L')/, (a) => a.toLowerCase())}{" "}
               è contattabile all&rsquo;indirizzo e-mail{" "}
               <a
                 href={`mailto:${dati.contattoPrivacy.email}`}
