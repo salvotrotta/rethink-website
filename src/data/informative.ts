@@ -111,7 +111,7 @@ export const INFORMATIVE: Record<string, TitolareInformativa> = {
     },
   },
   uniroma2: {
-    titolare: "Rethink UniRoma2",
+    titolare: "Rethink Tor Vergata",
     rappresentante: "David Palomba",
     email: "uniroma2@rethinkuni.it",
     // Sede in fondazione: email online lo stesso, come UniPd e UniBs.
