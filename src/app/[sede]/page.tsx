@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import sedi from "@/data/sedi.json";
-import { SOCIAL, SOCIAL_ORDINE, urlNazionale, IconaLuma } from "@/components/social";
+import { SOCIAL, SOCIAL_ORDINE, urlNazionale, IconaLuma, IconaYouTube } from "@/components/social";
 import NewsletterForm from "@/components/NewsletterForm";
 import { INFORMATIVE } from "@/data/informative";
 import { SchedaArticolo } from "@/components/articoli";
@@ -12,6 +12,8 @@ import { emailPubblica } from "@/lib/email-sedi";
 import { Mail } from "lucide-react";
 import { GrigliaEventi } from "@/components/eventi";
 import { eventiLuma } from "@/lib/eventi";
+import { GrigliaVideo } from "@/components/video";
+import { playlistYoutube } from "@/lib/video";
 
 // Hanno una pagina le sedi con "pagina": true in sedi.json. Di norma sono
 // le fondate, ma anche una sede in fondazione può averne bisogno: UniBs ha
@@ -95,6 +97,10 @@ export default async function SedePage({
     e.organizzatore?.sede === s.slug;
   const eventiSede = tuttiEventi.prossimi.filter(diSede).slice(0, 6);
   const eventiPassatiSede = tuttiEventi.passati.filter(diSede).slice(0, 4);
+
+  // Video della sede: la sua playlist sul canale YouTube nazionale (campo
+  // "youtube" in sedi.json). Senza playlist, o se è vuota, niente sezione.
+  const playlist = s.youtube ? await playlistYoutube(s.youtube) : null;
 
   return (
     <>
@@ -249,6 +255,37 @@ export default async function SedePage({
               titolare={informativa.titolare}
               slug={s.slug}
             />
+          </div>
+        </section>
+      )}
+
+      {/* VIDEO (YouTube): gli ultimi della playlist della sede. Come per
+          gli eventi, i dati li legge il nostro server (src/lib/video.ts) e
+          il video si apre su YouTube solo al clic. */}
+      {playlist && (
+        <section className="py-16 px-4 sm:px-6 bg-white">
+          <div className="max-w-4xl mx-auto">
+            <h2
+              className="text-2xl font-bold mb-2"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              Video
+            </h2>
+            <p className="text-[#4A4A4A] leading-relaxed mb-6 max-w-2xl">
+              Rivedi gli incontri organizzati da Rethink a {s.citta}.
+            </p>
+            <div className="mb-6">
+              <GrigliaVideo video={playlist.video.slice(0, 6)} />
+            </div>
+            <a
+              href={playlist.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 bg-[#1A1814] text-white px-6 py-3 rounded-md font-bold hover:bg-[#111111] transition-colors"
+            >
+              <IconaYouTube className="w-5 h-5 text-[#FFBF00]" />
+              Guarda la playlist su YouTube
+            </a>
           </div>
         </section>
       )}

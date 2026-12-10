@@ -31,6 +31,7 @@
       }
     ],
     "luma": null,
+    "youtube": null,
     "lat": 41.9028,
     "lon": 12.4964
   },
@@ -66,6 +67,7 @@
       }
     ],
     "luma": "https://luma.com/calendar/cal-N6E9NOniXXvk2gS",
+    "youtube": null,
     "lat": 41.9028,
     "lon": 12.4964
   },
@@ -101,6 +103,7 @@
       }
     ],
     "luma": null,
+    "youtube": null,
     "lat": 45.4642,
     "lon": 9.19
   },
@@ -136,6 +139,7 @@
       }
     ],
     "luma": null,
+    "youtube": null,
     "lat": 46.0711,
     "lon": 13.2346
   },
@@ -173,6 +177,7 @@
       }
     ],
     "luma": "https://luma.com/rethink_unipv",
+    "youtube": "https://www.youtube.com/playlist?list=PLPMjws7apaH4",
     "lat": 45.1847,
     "lon": 9.1582
   },
@@ -208,6 +213,7 @@
       }
     ],
     "luma": null,
+    "youtube": null,
     "lat": 45.0703,
     "lon": 7.6869
   },
@@ -243,6 +249,7 @@
       }
     ],
     "luma": null,
+    "youtube": null,
     "lat": 45.0703,
     "lon": 7.6869
   },
@@ -270,6 +277,7 @@
       }
     ],
     "luma": null,
+    "youtube": null,
     "lat": 45.4642,
     "lon": 9.19
   },
@@ -297,6 +305,7 @@
       }
     ],
     "luma": "https://luma.com/calendar/cal-C3poWjN71bGb6V0",
+    "youtube": null,
     "lat": 45.4642,
     "lon": 9.19
   },
@@ -324,6 +333,7 @@
       }
     ],
     "luma": "https://luma.com/calendar/cal-vM52VKIhP1YIMEl",
+    "youtube": null,
     "lat": 45.4064,
     "lon": 11.8768
   },
@@ -342,6 +352,7 @@
     "newsletter": null,
     "referenti": [],
     "luma": null,
+    "youtube": null,
     "lat": 45.6983,
     "lon": 9.6773
   },
@@ -360,6 +371,7 @@
     "newsletter": null,
     "referenti": [],
     "luma": null,
+    "youtube": null,
     "lat": 45.5416,
     "lon": 10.2118
   },
@@ -387,6 +399,7 @@
       }
     ],
     "luma": null,
+    "youtube": "https://www.youtube.com/playlist?list=PLDoV4SFg-o1w",
     "lat": 45.4642,
     "lon": 9.19
   },
@@ -405,6 +418,7 @@
     "newsletter": null,
     "referenti": [],
     "luma": null,
+    "youtube": null,
     "lat": 44.6471,
     "lon": 10.9252
   },
@@ -423,6 +437,7 @@
     "newsletter": null,
     "referenti": [],
     "luma": null,
+    "youtube": null,
     "lat": 44.4949,
     "lon": 11.3426
   },
@@ -441,6 +456,7 @@
     "newsletter": null,
     "referenti": [],
     "luma": null,
+    "youtube": null,
     "lat": 41.1171,
     "lon": 16.8719
   },
@@ -459,6 +475,7 @@
     "newsletter": null,
     "referenti": [],
     "luma": null,
+    "youtube": null,
     "lat": 38.1157,
     "lon": 13.3615
   },
@@ -477,6 +494,7 @@
     "newsletter": null,
     "referenti": [],
     "luma": null,
+    "youtube": null,
     "lat": 46.0748,
     "lon": 11.1217
   },
@@ -495,6 +513,7 @@
     "newsletter": null,
     "referenti": [],
     "luma": null,
+    "youtube": null,
     "lat": 43.7696,
     "lon": 11.2558
   },
@@ -522,6 +541,7 @@
       }
     ],
     "luma": null,
+    "youtube": null,
     "lat": 41.8536,
     "lon": 12.6045
   }

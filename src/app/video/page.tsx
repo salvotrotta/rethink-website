@@ -16,7 +16,9 @@ export const metadata = metadatiPagina({
 });
 
 export default async function VideoPage() {
-  const video = await videoYoutube();
+  // Solo gli ultimi cinque: gli altri sono sul canale e, divisi per sede,
+  // nelle pagine di sede.
+  const video = (await videoYoutube()).slice(0, 5);
 
   return (
     <>
