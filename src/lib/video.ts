@@ -33,7 +33,7 @@ const NASCOSTI = new Set([
  * Ogni quanto (secondi) il sito rilegge i feed. Come per gli eventi, le
  * pagine che mostrano video ripetono questo valore in `revalidate`.
  */
-export const AGGIORNAMENTO_VIDEO = 1800;
+export const AGGIORNAMENTO_VIDEO = 600;
 
 export type Video = {
   id: string;

@@ -262,8 +262,10 @@ export default async function SedePage({
       {/* VIDEO (YouTube): gli ultimi della playlist della sede. Come per
           gli eventi, i dati li legge il nostro server (src/lib/video.ts) e
           il video si apre su YouTube solo al clic. */}
+      {/* id per i link diretti (rethinkuni.it/unipv#video) dalle schede
+          delle sedi in home e in /sedi. */}
       {playlist && (
-        <section className="py-16 px-4 sm:px-6 bg-white">
+        <section id="video" className="scroll-mt-16 py-16 px-4 sm:px-6 bg-white">
           <div className="max-w-4xl mx-auto">
             <h2
               className="text-2xl font-bold mb-2"

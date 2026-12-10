@@ -3,10 +3,11 @@ import { IconaYouTube } from "@/components/social";
 import { videoYoutube, YOUTUBE_CANALE } from "@/lib/video";
 import { metadatiPagina } from "@/lib/metadati";
 
-// La pagina è statica e si rigenera al massimo ogni 30 minuti
-// (AGGIORNAMENTO_VIDEO in src/lib/video.ts): un video nuovo sul canale
-// compare qui entro un'ora circa, senza rifare il deploy.
-export const revalidate = 1800;
+// La pagina è statica e si rigenera al massimo ogni 10 minuti
+// (AGGIORNAMENTO_VIDEO in src/lib/video.ts): un video nuovo, o tolto, sul
+// canale compare o sparisce qui entro una ventina di minuti, senza rifare
+// il deploy.
+export const revalidate = 600;
 
 export const metadata = metadatiPagina({
   titolo: "Video",
