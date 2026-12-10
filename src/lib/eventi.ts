@@ -39,12 +39,14 @@ const SLUG_NAZIONALE = "rethink_uni";
 
 /**
  * Ogni quanto (secondi) il sito rilegge il calendario. Pagina e richiesta
- * a Luma hanno ciascuna la sua cache, quindi nel caso peggiore un evento
- * nuovo compare dopo circa il doppio: 15 minuti qui ≈ mezz'ora sul sito.
+ * a Luma hanno ciascuna la sua cache, e una pagina si rigenera solo quando
+ * qualcuno la apre: per questo sulla VPS un cron la apre ogni 5 minuti
+ * (/etc/cron.d/rethink-eventi). Nel caso peggiore un evento nuovo, tolto o
+ * reso privato si vede sul sito dopo circa un quarto d'ora.
  * Le pagine che mostrano eventi ripetono questo valore in `revalidate`
  * (Next vuole un numero scritto lì, non una costante importata).
  */
-export const AGGIORNAMENTO = 900;
+export const AGGIORNAMENTO = 300;
 
 const INTESTAZIONI = { "User-Agent": "rethinkuni.it (sito Rethink)" };
 

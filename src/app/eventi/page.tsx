@@ -5,10 +5,10 @@ import { IconaLuma } from "@/components/social";
 import { eventiLuma, LUMA_NAZIONALE } from "@/lib/eventi";
 import { metadatiPagina } from "@/lib/metadati";
 
-// La pagina è statica e si rigenera al massimo ogni 15 minuti
+// La pagina è statica e si rigenera al massimo ogni 5 minuti
 // (AGGIORNAMENTO in src/lib/eventi.ts): un nuovo evento su Luma compare
-// qui entro mezz'ora, senza rifare il deploy.
-export const revalidate = 900;
+// qui entro un quarto d'ora circa, senza rifare il deploy.
+export const revalidate = 300;
 
 export const metadata = metadatiPagina({
   titolo: "Eventi",
@@ -92,7 +92,7 @@ export default async function EventiPage() {
           <p className="text-[#4A4A4A] text-sm leading-relaxed">
             <strong className="text-[#1A1814]">Organizzi un evento per la tua sede?</strong>{" "}
             Crealo sul calendario Luma della sede: se è collegato al sito,
-            entro mezz&rsquo;ora circa compare anche qui. Non è ancora
+            entro un quarto d&rsquo;ora circa compare anche qui. Non è ancora
             collegato?{" "}
             <Link href="/contatti" className="font-semibold text-[#1A1814] underline">
               Mandaci il link

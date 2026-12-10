@@ -13,9 +13,9 @@ import { videoYoutube } from "@/lib/video";
 
 const sediFondate = sedi.filter((s) => s.stato === "fondata");
 
-// Rigenera la home al massimo ogni 15 minuti, per i prossimi eventi Luma
+// Rigenera la home al massimo ogni 5 minuti, per i prossimi eventi Luma
 // (e gli ultimi video YouTube, che hanno una cache loro di 10 minuti).
-export const revalidate = 900;
+export const revalidate = 300;
 
 export default async function Home() {
   const ultimi = articoliInVetrina().slice(0, 3);

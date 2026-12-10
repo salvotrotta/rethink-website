@@ -24,8 +24,8 @@ const conPagina = sedi.filter((s) => s.pagina);
 
 export const dynamicParams = false;
 
-// Rigenera al massimo ogni 15 minuti, per i prossimi eventi Luma della sede.
-export const revalidate = 900;
+// Rigenera al massimo ogni 5 minuti, per i prossimi eventi Luma della sede.
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return conPagina.map((s) => ({ sede: s.slug }));
