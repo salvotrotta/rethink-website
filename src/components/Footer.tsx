@@ -29,6 +29,7 @@ export default function Footer() {
               ["/cosa-facciamo", "Cosa facciamo"],
               ["/sedi", "Sedi"],
               ["/eventi", "Eventi"],
+              ["/video", "Video"],
               ...(SEZIONE_PUBBLICA ? [["/articoli", "Articoli"]] : []),
               ["/unisciti", "Unisciti"],
               ["/manifesto", "Manifesto"],
@@ -51,6 +52,11 @@ export default function Footer() {
             <li>
               <a href="https://www.linkedin.com/company/rethink-uni/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                 LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@rethink_university" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                YouTube
               </a>
             </li>
             <li>

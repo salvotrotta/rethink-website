@@ -9,6 +9,7 @@ import {
   MapPin,
   MessageCircle,
   Newspaper,
+  PlaySquare,
   UserPlus,
   Users,
   type LucideIcon,
@@ -24,6 +25,7 @@ const links: { href: string; label: string; icona: LucideIcon }[] = [
   { href: "/cosa-facciamo", label: "Cosa facciamo", icona: Lightbulb },
   { href: "/sedi", label: "Sedi", icona: MapPin },
   { href: "/eventi", label: "Eventi", icona: CalendarDays },
+  { href: "/video", label: "Video", icona: PlaySquare },
   ...(SEZIONE_PUBBLICA ? [{ href: "/articoli", label: "Articoli", icona: Newspaper }] : []),
   { href: "/contatti", label: "Contatti", icona: MessageCircle },
 ];

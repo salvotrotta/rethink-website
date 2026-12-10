@@ -8,16 +8,20 @@ import IconaValore from "@/components/IconaValore";
 import { COSA_VEDIAMO } from "@/data/cosa-vediamo";
 import { GrigliaEventi } from "@/components/eventi";
 import { eventiLuma } from "@/lib/eventi";
+import { GrigliaVideo } from "@/components/video";
+import { videoYoutube } from "@/lib/video";
 
 const sediFondate = sedi.filter((s) => s.stato === "fondata");
 
-// Rigenera la home al massimo ogni 15 minuti, per i prossimi eventi Luma.
+// Rigenera la home al massimo ogni 15 minuti, per i prossimi eventi Luma
+// (e gli ultimi video YouTube, che hanno una cache loro di 30 minuti).
 export const revalidate = 900;
 
 export default async function Home() {
   const ultimi = articoliInVetrina().slice(0, 3);
-  const { prossimi } = await eventiLuma();
+  const [{ prossimi }, tuttiVideo] = await Promise.all([eventiLuma(), videoYoutube()]);
   const eventi = prossimi.slice(0, 3);
+  const video = tuttiVideo.slice(0, 3);
 
   return (
     <>
@@ -201,6 +205,26 @@ export default async function Home() {
               </Link>
             </div>
             <GrigliaEventi eventi={eventi} />
+          </div>
+        </section>
+      )}
+
+      {/* ULTIMI VIDEO: dal canale YouTube, solo se il feed ha risposto. */}
+      {video.length > 0 && (
+        <section className="py-20 px-4 sm:px-6 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+              <div>
+                <p className="text-[#FFBF00] text-sm font-bold uppercase tracking-widest mb-3 bg-[#1A1814] inline-block px-2 py-0.5">Video</p>
+                <h2 className="text-3xl font-bold mt-2" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+                  Rivedi i nostri incontri
+                </h2>
+              </div>
+              <Link href="/video" className="text-[#1A1814] font-bold hover:underline border-b-2 border-[#FFBF00] self-start sm:self-auto">
+                Tutti i video →
+              </Link>
+            </div>
+            <GrigliaVideo video={video} />
           </div>
         </section>
       )}

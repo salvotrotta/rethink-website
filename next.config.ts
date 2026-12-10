@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.lumacdn.com" },
       { protocol: "https", hostname: "cdn.lu.ma" },
+      // Miniature dei video YouTube (src/lib/video.ts), stesso principio.
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
     ],
   },
 };
