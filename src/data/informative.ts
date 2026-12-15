@@ -48,7 +48,7 @@ export const INFORMATIVE: Record<string, TitolareInformativa> = {
   sapienza: {
     titolare: "Rethink Sapienza",
     rappresentante: "Oscar Michele Norelli",
-    email: "norelli.2046721@studenti.uniroma1.it",
+    email: "sapienza@rethinkuni.it",
   },
   unipv: {
     titolare: "Rethink UniPv",
