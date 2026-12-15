@@ -116,22 +116,14 @@
     "pagina": true,
     "dataFondazione": "27/02/2026",
     "instagram": "https://www.instagram.com/rethink.uniud",
-    "email": null,
+    "email": "uniud@rethinkuni.it",
     "linkedin": "https://www.linkedin.com/company/rethink-uniud/",
     "whatsapp": null,
     "newsletter": null,
     "referenti": [
       {
-        "nome": "[NOME REFERENTE]",
+        "nome": "Enrico Pizzolitto",
         "ruolo": "Referente di sede",
-        "email": null,
-        "foto": null,
-        "instagram": null,
-        "linkedin": null
-      },
-      {
-        "nome": "[NOME VICE REFERENTE]",
-        "ruolo": "Vice referente",
         "email": null,
         "foto": null,
         "instagram": null,

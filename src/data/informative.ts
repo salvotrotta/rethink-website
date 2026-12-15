@@ -49,6 +49,19 @@ export const INFORMATIVE: Record<string, TitolareInformativa> = {
     titolare: "Rethink Sapienza",
     rappresentante: "Oscar Michele Norelli",
     email: "sapienza@rethinkuni.it",
+    contattoPrivacy: {
+      ruolo: "Oscar Michele Norelli, legale rappresentante dell'associazione,",
+      email: "sapienza@rethinkuni.it",
+    },
+  },
+  uniud: {
+    titolare: "Rethink UniUd",
+    rappresentante: "Enrico Pizzolitto",
+    email: "uniud@rethinkuni.it",
+    contattoPrivacy: {
+      ruolo: "Enrico Pizzolitto, referente della sede,",
+      email: "uniud@rethinkuni.it",
+    },
   },
   unipv: {
     titolare: "Rethink UniPv",
