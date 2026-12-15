@@ -159,13 +159,16 @@ function daVoce(v: VoceLuma, sedeCalendario: string | null = null): Evento | nul
   // più pulito del nome del calendario ("Eventi Rethink UniPv").
   const slugCal = v.calendar?.slug?.toLowerCase() ?? null;
   const calSede = slugCal && slugCal !== SLUG_NAZIONALE ? slugCal : null;
-  // Un host senza username vale solo se leggiamo il calendario della sede
-  // (es. LUISS, che usa il calendario personale del suo account): altrove
-  // potrebbe essere una persona qualsiasi.
+  // Un host senza username vale solo se leggiamo il calendario della sede e
+  // si chiama "Rethink ..." (es. LUISS, che usa il calendario personale del
+  // suo account): altrimenti è una persona (es. Sapienza), e usiamo il nome
+  // del calendario.
   const host = v.hosts?.find(
     (h) =>
       h.name &&
-      (h.username ? h.username.toLowerCase() !== SLUG_NAZIONALE : sedeCalendario !== null),
+      (h.username
+        ? h.username.toLowerCase() !== SLUG_NAZIONALE
+        : sedeCalendario !== null && /rethink/i.test(h.name)),
   );
   const sede =
     sedeCalendario ??
