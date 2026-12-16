@@ -1,3 +1,4 @@
+import { INFORMATIVE } from "@/data/informative";
 import sedi from "@/data/sedi.json";
 
 /**
@@ -72,10 +73,21 @@ export type Eventi = { prossimi: Evento[]; passati: Evento[] };
 // se la sede non gliene ha dato uno, con l'ID (luma.com/calendar/cal-...).
 // L'ultima parte dell'indirizzo è quella che serve; l'ID va tenuto con le
 // maiuscole com'è, perché Luma le distingue.
+// Se la sede non ha un calendario ma solo un profilo (luma.com/user/usr-...)
+// leggiamo gli eventi pubblici che quel profilo organizza, tutti: il profilo
+// va usato solo per gli eventi della sede.
 const CALENDARI_SEDE = sedi.flatMap((s) => {
   const luma = s.luma?.replace(/\/+$/, "").split("/").pop();
   return luma ? [{ luma, sede: s.slug }] : [];
 });
+
+const eProfilo = (luma: string) => /^usr-[A-Za-z0-9]+$/.test(luma);
+
+// Il profilo può essere intestato a una persona: come organizzatore
+// mostriamo il nome della sede, non il suo.
+function nomeSede(slug: string): string {
+  return INFORMATIVE[slug]?.titolare ?? sedi.find((s) => s.slug === slug)?.nome ?? "Rethink";
+}
 
 // Slug Luma della sede (minuscolo) → slug della pagina sul sito, per
 // riconoscere la sede di un evento che arriva dal calendario nazionale.
@@ -101,14 +113,16 @@ type VoceLuma = {
   hosts?: { name?: string; username?: string | null }[];
 };
 
+/** @param calendario ID di un calendario (cal-...) o di un profilo (usr-...). */
 async function vociLuma(
   calendario: string,
   periodo: "future" | "past",
   limite: number,
 ): Promise<VoceLuma[]> {
-  const url =
-    `https://api.lu.ma/calendar/get-items?calendar_api_id=${calendario}` +
-    `&period=${periodo}&pagination_limit=${limite}`;
+  const elenco = eProfilo(calendario)
+    ? `user/profile/events-hosting?user_api_id=${calendario}`
+    : `calendar/get-items?calendar_api_id=${calendario}`;
+  const url = `https://api.lu.ma/${elenco}&period=${periodo}&pagination_limit=${limite}`;
   const res = await fetch(url, { headers: INTESTAZIONI, next: { revalidate: AGGIORNAMENTO } });
   if (!res.ok) throw new Error(`Luma ${calendario} ${periodo}: HTTP ${res.status}`);
   const dati = await res.json();
@@ -123,7 +137,7 @@ async function vociLuma(
  */
 async function idCalendario(slug: string): Promise<string> {
   // L'indirizzo contiene già l'ID: niente da cercare.
-  if (/^cal-[A-Za-z0-9]+$/.test(slug)) return slug;
+  if (/^cal-[A-Za-z0-9]+$/.test(slug) || eProfilo(slug)) return slug;
   const res = await fetch(`https://api.lu.ma/url?url=${encodeURIComponent(slug)}`, {
     headers: INTESTAZIONI,
     next: { revalidate: 86400 },
@@ -138,8 +152,14 @@ async function idCalendario(slug: string): Promise<string> {
 /**
  * @param sedeCalendario slug della sede se la voce viene dal calendario di
  *   quella sede: allora l'evento è suo, chiunque siano gli host.
+ * @param nomeFisso nome da mostrare come organizzatore al posto di quello
+ *   dell'host (per i profili, che possono essere intestati a una persona).
  */
-function daVoce(v: VoceLuma, sedeCalendario: string | null = null): Evento | null {
+function daVoce(
+  v: VoceLuma,
+  sedeCalendario: string | null = null,
+  nomeFisso: string | null = null,
+): Evento | null {
   const e = v.event;
   if (!e?.name || !e.start_at || !e.url) return null;
   // Solo eventi pubblici. Quelli privati (o riservati ai membri) non vanno
@@ -175,7 +195,7 @@ function daVoce(v: VoceLuma, sedeCalendario: string | null = null): Evento | nul
     (calSede && SEDE_DA_LUMA.get(calSede)) ??
     (host?.username && SEDE_DA_LUMA.get(host.username.toLowerCase())) ??
     null;
-  const nomeOrg = host?.name ?? (calSede ? v.calendar?.name : null) ?? null;
+  const nomeOrg = nomeFisso ?? host?.name ?? (calSede ? v.calendar?.name : null) ?? null;
   // Su Luma qualche account è scritto "ReThink": il nome giusto è Rethink.
   const organizzatore = nomeOrg ? { nome: nomeOrg.replace(/\bReThink\b/g, "Rethink"), sede } : null;
 
@@ -245,8 +265,8 @@ export function eventiDaIcal(ics: string): Evento[] {
 }
 
 const finito = (e: Evento) => new Date(e.fine ?? e.inizio).getTime() < Date.now();
-const pulisci = (voci: VoceLuma[], sede: string | null = null) =>
-  voci.map((v) => daVoce(v, sede)).filter((e): e is Evento => e !== null);
+const pulisci = (voci: VoceLuma[], sede: string | null = null, nome: string | null = null) =>
+  voci.map((v) => daVoce(v, sede, nome)).filter((e): e is Evento => e !== null);
 
 async function eventiIcal(): Promise<Eventi> {
   const res = await fetch(`https://api.lu.ma/ics/get?entity=calendar&id=${CALENDARIO_ID}`, {
@@ -281,11 +301,12 @@ async function eventiNazionali(): Promise<Eventi> {
 async function eventiSede(slugLuma: string, sede: string): Promise<Eventi> {
   try {
     const id = await idCalendario(slugLuma);
+    const nome = eProfilo(id) ? nomeSede(sede) : null;
     const [futuri, passati] = await Promise.all([
       vociLuma(id, "future", 50),
       vociLuma(id, "past", 12),
     ]);
-    return { prossimi: pulisci(futuri, sede), passati: pulisci(passati, sede) };
+    return { prossimi: pulisci(futuri, sede, nome), passati: pulisci(passati, sede, nome) };
   } catch (errore) {
     console.warn(`[eventi] calendario Luma di ${sede} non disponibile:`, errore);
     return { prossimi: [], passati: [] };
