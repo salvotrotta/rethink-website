@@ -145,4 +145,15 @@ export const INFORMATIVE: Record<string, TitolareInformativa> = {
       email: "unipd@rethinkuni.it",
     },
   },
+  uniss: {
+    titolare: "Rethink UniSs",
+    rappresentante: "Andrea Mura",
+    email: "uniss@rethinkuni.it",
+    // Sede in fondazione: email online lo stesso, come UniPd e UniBs.
+    emailInFondazione: true,
+    contattoPrivacy: {
+      ruolo: "Andrea Mura, referente della sede,",
+      email: "uniss@rethinkuni.it",
+    },
+  },
 };

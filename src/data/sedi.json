@@ -536,5 +536,33 @@
     "youtube": null,
     "lat": 41.8536,
     "lon": 12.6045
+  },
+  {
+    "slug": "uniss",
+    "nome": "Università degli Studi di Sassari",
+    "citta": "Sassari",
+    "regione": "Sardegna",
+    "stato": "in-fondazione",
+    "pagina": true,
+    "dataFondazione": null,
+    "instagram": null,
+    "email": "uniss@rethinkuni.it",
+    "linkedin": null,
+    "whatsapp": null,
+    "newsletter": null,
+    "referenti": [
+      {
+        "nome": "Andrea Mura",
+        "ruolo": "Referente di sede",
+        "email": null,
+        "foto": null,
+        "instagram": null,
+        "linkedin": null
+      }
+    ],
+    "luma": null,
+    "youtube": null,
+    "lat": 40.7259,
+    "lon": 8.5557
   }
 ]
