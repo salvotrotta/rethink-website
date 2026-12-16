@@ -12,14 +12,14 @@ type Sede = (typeof sedi)[number];
  * Usato in home, elenco sedi e ovunque serva la stessa scheda, così le
  * tre viste non divergono quando si aggiunge un canale.
  *
- * Se la sede ha una playlist YouTube (campo "youtube" in sedi.json),
- * l'icona di YouTube porta alla sezione Video della sua pagina, non a
- * youtube.com: lì i video si vedono già divisi per sede.
+ * Se la sede ha video su YouTube (campi "youtube" o "youtubeCanale" in
+ * sedi.json), l'icona di YouTube porta alla sezione Video della sua
+ * pagina, non a youtube.com: lì i video si vedono già divisi per sede.
  */
 export default function RecapitiSede({ sede }: { sede: Sede }) {
   const social = SOCIAL_ORDINE.filter((chiave) => sede[chiave]);
   const email = emailPubblica(sede);
-  const video = sede.youtube && sede.pagina ? `/${sede.slug}#video` : null;
+  const video = (sede.youtube || sede.youtubeCanale) && sede.pagina ? `/${sede.slug}#video` : null;
   if (social.length === 0 && !email && !video) return null;
 
   return (

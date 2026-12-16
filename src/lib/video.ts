@@ -1,8 +1,9 @@
 /**
- * Video del canale YouTube nazionale (youtube.com/@rethink_university),
- * letti dai feed RSS pubblici del canale (per /video e la home) e delle
- * playlist di sede (per le pagine di sede, campo "youtube" in sedi.json):
- * niente chiavi né API a pagamento. Ogni feed contiene gli ultimi 15
+ * Video del canale YouTube nazionale (youtube.com/@rethink_university) e
+ * delle sedi, letti dai feed RSS pubblici: il canale nazionale e i canali
+ * propri delle sedi (campo "youtubeCanale" in sedi.json) per /video e la
+ * home; per la pagina di una sede, la sua playlist sul canale nazionale
+ * (campo "youtube") e il suo canale. Niente chiavi né API a pagamento. Ogni feed contiene gli ultimi 15
  * video pubblici; quelli privati o non in elenco non ci sono, quindi non
  * compaiono sul sito. Una playlist che ha solo video così resta fuori.
  *
@@ -14,6 +15,8 @@
  * Se un feed non risponde la sua parte resta vuota e la pagina rimanda
  * al canale.
  */
+
+import sedi from "@/data/sedi.json";
 
 export const YOUTUBE_CANALE = "https://www.youtube.com/@rethink_university";
 // ID del canale. Per ritrovarlo: nel sorgente della pagina del canale è il
@@ -42,13 +45,6 @@ export type Video = {
   pubblicato: string;
   url: string;
   miniatura: string;
-};
-
-export type Playlist = {
-  id: string;
-  titolo: string;
-  url: string;
-  video: Video[];
 };
 
 const ENTITA: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
@@ -104,24 +100,26 @@ async function feed(parametro: string): Promise<string | null> {
   }
 }
 
-/**
- * Ultimi video del canale, dal più recente. Non lancia mai: se YouTube non
- * risponde restituisce un elenco vuoto, perché non deve rompere la pagina
- * né la build.
- */
-export async function videoYoutube(): Promise<Video[]> {
-  const xml = await feed(`channel_id=${CANALE_ID}`);
+/** Unisce più elenchi togliendo i doppioni, dal più recente. */
+function unisci(elenchi: Video[][]): Video[] {
+  const perId = new Map(elenchi.flat().map((v) => [v.id, v] as const));
+  return [...perId.values()].sort((a, b) => b.pubblicato.localeCompare(a.pubblicato));
+}
+
+async function videoDa(parametro: string): Promise<Video[]> {
+  const xml = await feed(parametro);
   return xml ? videoDaFeed(xml) : [];
 }
 
-/**
- * Playlist di una sede, dal campo "youtube" di sedi.json: l'indirizzo
- * della playlist sul canale nazionale (youtube.com/playlist?list=...).
- * Restituisce null se l'indirizzo non è valido, se YouTube non risponde o
- * se la playlist non ha video pubblici: allora la pagina di sede non
- * mostra la sezione.
- */
-export async function playlistYoutube(indirizzo: string): Promise<Playlist | null> {
+/** ID del canale da youtube.com/channel/UC..., o null. */
+function idCanale(indirizzo: string): string | null {
+  const id = indirizzo.match(/youtube\.com\/channel\/(UC[\w-]{22})\b/)?.[1] ?? null;
+  if (!id) console.warn(`[video] indirizzo di canale non valido: ${indirizzo}`);
+  return id;
+}
+
+/** ID della playlist da youtube.com/playlist?list=..., o null. */
+function idPlaylist(indirizzo: string): string | null {
   let id: string | null = null;
   try {
     id = new URL(indirizzo).searchParams.get("list");
@@ -130,11 +128,59 @@ export async function playlistYoutube(indirizzo: string): Promise<Playlist | nul
     console.warn(`[video] indirizzo di playlist non valido: ${indirizzo}`);
     return null;
   }
-  const xml = await feed(`playlist_id=${id}`);
-  if (!xml) return null;
-  const video = videoDaFeed(xml);
-  // Il primo <title> del feed è il nome della playlist.
-  const titolo = campo(xml.split("<entry>")[0], "title");
-  if (!titolo || video.length === 0) return null;
-  return { id, titolo, url: `https://www.youtube.com/playlist?list=${id}`, video };
+  return id;
+}
+
+// Canali YouTube propri delle sedi (campo "youtubeCanale" in sedi.json):
+// i loro video entrano negli ultimi video del sito insieme a quelli del
+// canale nazionale, così non si vede solo il nazionale.
+const CANALI_SEDE = sedi.flatMap((s) => {
+  const id = s.youtubeCanale ? idCanale(s.youtubeCanale) : null;
+  return id ? [id] : [];
+});
+
+/**
+ * Ultimi video del canale nazionale e dei canali delle sedi, dal più
+ * recente. Non lancia mai: se YouTube non risponde restituisce quello che
+ * ha (anche niente), perché non deve rompere la pagina né la build.
+ */
+export async function videoYoutube(): Promise<Video[]> {
+  const elenchi = await Promise.all(
+    [CANALE_ID, ...CANALI_SEDE].map((id) => videoDa(`channel_id=${id}`)),
+  );
+  return unisci(elenchi);
+}
+
+export type VideoSede = {
+  video: Video[];
+  /** Indirizzo della playlist sul canale nazionale, se c'è. */
+  playlist: string | null;
+  /** Indirizzo del canale proprio della sede, se c'è. */
+  canale: string | null;
+};
+
+/**
+ * Video di una sede: la sua playlist sul canale nazionale (campo "youtube"
+ * di sedi.json, youtube.com/playlist?list=...) più il suo canale, se ne ha
+ * uno (campo "youtubeCanale", youtube.com/channel/UC...). Restituisce null
+ * se non ci sono video pubblici: allora la pagina di sede non mostra la
+ * sezione.
+ */
+export async function videoSede(sede: {
+  youtube: string | null;
+  youtubeCanale: string | null;
+}): Promise<VideoSede | null> {
+  const playlist = sede.youtube ? idPlaylist(sede.youtube) : null;
+  const canale = sede.youtubeCanale ? idCanale(sede.youtubeCanale) : null;
+  const elenchi = await Promise.all([
+    playlist ? videoDa(`playlist_id=${playlist}`) : [],
+    canale ? videoDa(`channel_id=${canale}`) : [],
+  ]);
+  const video = unisci(elenchi);
+  if (video.length === 0) return null;
+  return {
+    video,
+    playlist: playlist && `https://www.youtube.com/playlist?list=${playlist}`,
+    canale: canale && sede.youtubeCanale,
+  };
 }

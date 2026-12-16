@@ -13,7 +13,7 @@ import { Mail } from "lucide-react";
 import { GrigliaEventi } from "@/components/eventi";
 import { eventiLuma } from "@/lib/eventi";
 import { GrigliaVideo } from "@/components/video";
-import { playlistYoutube } from "@/lib/video";
+import { videoSede } from "@/lib/video";
 
 // Hanno una pagina le sedi con "pagina": true in sedi.json. Di norma sono
 // le fondate, ma anche una sede in fondazione può averne bisogno: UniBs ha
@@ -99,8 +99,9 @@ export default async function SedePage({
   const eventiPassatiSede = tuttiEventi.passati.filter(diSede).slice(0, 4);
 
   // Video della sede: la sua playlist sul canale YouTube nazionale (campo
-  // "youtube" in sedi.json). Senza playlist, o se è vuota, niente sezione.
-  const playlist = s.youtube ? await playlistYoutube(s.youtube) : null;
+  // "youtube" in sedi.json) e il suo canale, se ne ha uno ("youtubeCanale").
+  // Senza video pubblici, niente sezione.
+  const video = s.youtube || s.youtubeCanale ? await videoSede(s) : null;
 
   return (
     <>
@@ -259,12 +260,12 @@ export default async function SedePage({
         </section>
       )}
 
-      {/* VIDEO (YouTube): gli ultimi della playlist della sede. Come per
+      {/* VIDEO (YouTube): gli ultimi della playlist e del canale della sede. Come per
           gli eventi, i dati li legge il nostro server (src/lib/video.ts) e
           il video si apre su YouTube solo al clic. */}
       {/* id per i link diretti (rethinkuni.it/unipv#video) dalle schede
           delle sedi in home e in /sedi. */}
-      {playlist && (
+      {video && (
         <section id="video" className="scroll-mt-16 py-16 px-4 sm:px-6 bg-white">
           <div className="max-w-4xl mx-auto">
             <h2
@@ -277,17 +278,36 @@ export default async function SedePage({
               Rivedi gli incontri organizzati da Rethink a {s.citta}.
             </p>
             <div className="mb-6">
-              <GrigliaVideo video={playlist.video.slice(0, 6)} />
+              <GrigliaVideo video={video.video.slice(0, 6)} />
             </div>
-            <a
-              href={playlist.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 bg-[#1A1814] text-white px-6 py-3 rounded-md font-bold hover:bg-[#111111] transition-colors"
-            >
-              <IconaYouTube className="w-5 h-5 text-[#FFBF00]" />
-              Guarda la playlist su YouTube
-            </a>
+            <div className="flex flex-wrap gap-3">
+              {video.canale && (
+                <a
+                  href={video.canale}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 bg-[#1A1814] text-white px-6 py-3 rounded-md font-bold hover:bg-[#111111] transition-colors"
+                >
+                  <IconaYouTube className="w-5 h-5 text-[#FFBF00]" />
+                  Canale YouTube della sede
+                </a>
+              )}
+              {video.playlist && (
+                <a
+                  href={video.playlist}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    video.canale
+                      ? "inline-flex items-center gap-2.5 border border-[#1A1814] text-[#1A1814] px-6 py-3 rounded-md font-semibold hover:bg-[#1A1814] hover:text-white transition-colors"
+                      : "inline-flex items-center gap-2.5 bg-[#1A1814] text-white px-6 py-3 rounded-md font-bold hover:bg-[#111111] transition-colors"
+                  }
+                >
+                  {!video.canale && <IconaYouTube className="w-5 h-5 text-[#FFBF00]" />}
+                  {video.canale ? "Playlist sul canale Rethink" : "Guarda la playlist su YouTube"}
+                </a>
+              )}
+            </div>
           </div>
         </section>
       )}
